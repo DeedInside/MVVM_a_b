@@ -10,8 +10,8 @@ namespace MVVM_a_b.Views.Controls
         public event EventHandler? EventReg;
         public event EventHandler? EventLogin;
         public User AuthUser { get; set; }
-        public string Login { get; set; }
-        public string Password { get; set; }
+        public string Login { get; set; } = "3";
+        public string Password { get; set; } = "3";
         public AuthControl()
         {
             InitializeComponent();
