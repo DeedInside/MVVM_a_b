@@ -29,11 +29,12 @@
                                  DockPanel.Dock="Top"/>
                     <WrapPanel Orientation="Horizontal"
                                 DockPanel.Dock="Bottom">
-                        <Button Content="+" Margin="5" Width="100"/>
+                        <Button Content="+" Margin="5" Width="100"
+                                Command="{Binding AddProductCommand}"/>
                         <Button Content="-" Margin="5" Width="100"/>
                         <Button Content="+-" Margin="5" Width="100"/>
                     </WrapPanel>
-                    <ListBox/>
+                    <ListBox ItemsSource="{Binding ListItemsProducts}"/>
                 </DockPanel>
             </TabItem>
             <TabItem Header="Reques">
