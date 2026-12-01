@@ -4,15 +4,28 @@ using MVVM_a_b.Views;
 using MVVM_a_b.Views.Contorls;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 
 namespace MVVM_a_b.ViewModel
 {
-    internal class AdminContolVM
+    internal class AdminContolVM: INotifyPropertyChanged
     {
         public UserControl SortFindFilt { get; set; }
-        public ObservableCollection<UserControl> ListItemsProducts { get; set; } = new();
+        private ObservableCollection<UserControl> listItemsProducts = new();
+        public ObservableCollection<UserControl> ListItemsProducts 
+        {
+            get
+            {
+                return listItemsProducts;
+            }
+            set
+            {
+                listItemsProducts = value;
+                OnPropertyChanged("ListItemsProducts");
+            }
+        }
         public ObservableCollection<Product> Products { get; set; }
         public AdminContolVM()
         {
@@ -69,14 +82,22 @@ namespace MVVM_a_b.ViewModel
                 return addProductCommand ??
                   (addProductCommand = new RelayCommand(obj =>
                   {
-                      LocalDataContext.products.Add(
-                          new Product() { Id = 3, Count = 123, Description = "description 3", Name = "name - 3", Price = 1234, ImagePath = "Source\\Images\\Default.png" }
-                          );
+                      AddProductWindow addProduct = new();
 
-                      ListItemsProducts = InitProductsItems(Products);
-
+                      if(addProduct.ShowDialog() == true)
+                      {
+                          LocalDataContext.products.Add(addProduct.NewProduct);
+                          ListItemsProducts = InitProductsItems(Products);
+                      }
                   }));
             }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+        public void OnPropertyChanged([CallerMemberName] string prop = "")
+        {
+            if (PropertyChanged != null)
+                PropertyChanged(this, new PropertyChangedEventArgs(prop));
         }
     }
 }

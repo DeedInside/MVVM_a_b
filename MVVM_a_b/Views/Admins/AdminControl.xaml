@@ -34,7 +34,13 @@
                         <Button Content="-" Margin="5" Width="100"/>
                         <Button Content="+-" Margin="5" Width="100"/>
                     </WrapPanel>
-                    <ListBox ItemsSource="{Binding ListItemsProducts}"/>
+                    <ListBox ItemsSource="{Binding ListItemsProducts}">
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
                 </DockPanel>
             </TabItem>
             <TabItem Header="Reques">
